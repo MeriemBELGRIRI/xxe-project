@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Break & Fix — Comprendre la vulnérabilité XXE</h2>
+
+<h3>🔴 Pourquoi la version vulnérable est dangereuse ?</h3>
+<p>
+    Elle utilise un parser XML qui autorise les entités externes.
+    Un attaquant peut alors lire des fichiers du système.
+</p>
+
+<pre>
+parser = etree.XMLParser(resolve_entities=True)
+</pre>
+
+<h3>🟢 Comment la version sécurisée corrige le problème ?</h3>
+<p>
+    Elle désactive les entités externes et les accès réseau.
+</p>
+
+<pre>
+parser = etree.XMLParser(resolve_entities=False, no_network=True)
+</pre>
+
+<h3>💡 Résultat :</h3>
+<ul>
+    <li>✔️ Aucune entité externe n’est résolue</li>
+    <li>✔️ Impossible d’accéder aux fichiers locaux</li>
+    <li>✔️ L'application est protégée</li>
+</ul>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Analyse XML – Version Vulnérable</h2>
+<p style="color:red;">⚠️ Cette version est vulnérable aux attaques XXE.</p>
+
+<form method="POST">
+    <textarea name="xml_data" placeholder="Collez ici votre XML" required></textarea>
+    <button type="submit">Analyser</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <h3>Résultat :</h3>
+    <pre>{{ result }}</pre>
+</div>
+{% endif %}
+
+{% endblock %}

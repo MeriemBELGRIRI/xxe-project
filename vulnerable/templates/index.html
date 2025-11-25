@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Bienvenue dans le XXE Security Lab</h1>
+<p>
+    Cette application web vous permet de comprendre comment fonctionne une attaque
+    XML External Entity (XXE), comment l'exploiter, et comment la corriger.
+</p>
+
+<div class="cards">
+    <a class="card" href="/upload/vulnerable">
+        <h3>Version Vulnérable</h3>
+        <p>Tester un parsing XML non sécurisé</p>
+    </a>
+
+    <a class="card" href="/upload/secure">
+        <h3>Version Sécurisée</h3>
+        <p>Tester le parsing protégé</p>
+    </a>
+
+    <a class="card" href="/exploit/exploit-demo">
+        <h3>Démonstration XXE</h3>
+        <p>Voir un exemple d’attaque</p>
+    </a>
+
+    <a class="card" href="/logs/logs">
+        <h3>Logs</h3>
+        <p>Voir l’historique des analyses</p>
+    </a>
+
+    <a class="card" href="/fix/break-fix">
+        <h3>Break & Fix</h3>
+        <p>Comprendre comment corriger la faille</p>
+    </a>
+</div>
+
+{% endblock %}

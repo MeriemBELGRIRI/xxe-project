@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ title if title else "XXE Security Lab" }}</title>
+
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">XXE Security Lab</h2>
+        <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/upload/vulnerable">Uploader (Vulnérable)</a></li>
+            <li><a href="/upload/secure">Uploader (Sécurisé)</a></li>
+            <li><a href="/exploit/exploit-demo">Démonstration Attaque</a></li>
+            <li><a href="/logs/logs">Logs</a></li>
+            <li><a href="/fix/break-fix">Break / Fix</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+
+</html>

@@ -1,30 +1,21 @@
-from flask import Flask, request
-from lxml import etree
+from flask import Flask, render_template
+from controllers.upload_controller import upload_blueprint
+from controllers.logs_controller import logs_blueprint
+from controllers.exploit_controller import exploit_blueprint
+from controllers.fix_controller import fix_blueprint
 
 app = Flask(__name__)
 
+# Register Blueprints with URL prefixes
+app.register_blueprint(upload_blueprint, url_prefix="/upload")
+app.register_blueprint(logs_blueprint, url_prefix="/logs")
+app.register_blueprint(exploit_blueprint, url_prefix="/exploit")
+app.register_blueprint(fix_blueprint, url_prefix="/fix")
+
+
 @app.route("/")
 def home():
-    return "XXE Vulnerable App Running"
-
-@app.route("/upload-xml", methods=["POST"])
-def upload_xml():
-    xml_data = request.data
-
-    try:
-        # VULNÉRABILITÉ XXE : parser XML sans désactiver les entités externes
-        parser = etree.XMLParser(resolve_entities=True)  # <- vulnérable !
-        tree = etree.fromstring(xml_data, parser=parser)
-
-        result = etree.tostring(tree, pretty_print=True).decode()
-        print("\n--- Parsed XML ---")
-        print(result)
-
-        return f"XML reçu et parsé :\n{result}"
-
-    except Exception as e:
-        return f"Erreur de parsing : {str(e)}", 400
-
+    return render_template("index.html")
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5001, debug=True)

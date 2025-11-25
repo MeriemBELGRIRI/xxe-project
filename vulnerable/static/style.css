@@ -1,0 +1,203 @@
+/* ==============================
+   GLOBAL STYLE
+   ============================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f0f4fa;
+    color: #333;
+}
+
+h1,
+h2,
+h3 {
+    color: #0b3c78;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* ==============================
+   NAVBAR
+   ============================== */
+.navbar {
+    background: #0b3c78;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: #dce9ff;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.navbar ul li a:hover {
+    background: #1e5ab6;
+    color: white;
+}
+
+/* ==============================
+   HOME CARDS
+   ============================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #0b3c78;
+}
+
+/* ==============================
+   FORMS
+   ============================== */
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+textarea {
+    width: 100%;
+    height: 220px;
+    padding: 12px;
+    border: 1px solid #aac3e4;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: monospace;
+    resize: vertical;
+}
+
+button {
+    background: #0b3c78;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #1e5ab6;
+}
+
+/* ==============================
+   RESULT BOX
+   ============================== */
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffffff;
+    border-left: 5px solid #1e5ab6;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+pre {
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+/* ==============================
+   TABLE (Logs)
+   ============================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    background: white;
+}
+
+th {
+    background: #0b3c78;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e1e7f0;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f3f7fc;
+}
+
+/* ==============================
+   BUTTON LINKS
+   ============================== */
+.button {
+    display: inline-block;
+    background: #0b3c78;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.25s;
+}
+
+.button:hover {
+    background: #1e5ab6;
+}
+
+/* ==============================
+   PAYLOAD BOX
+   ============================== */
+.payload {
+    background: #fff3cd;
+    border-left: 5px solid #ffca2c;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 14px;
+}

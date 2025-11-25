@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>📊 System Dashboard</h2>
+
+<ul>
+    <li>Total uploads: {{ stats.total_uploads }}</li>
+    <li>Detected XXE Attacks: {{ stats.detected_attacks }}</li>
+    <li>Last activity: {{ stats.last_activity }}</li>
+</ul>
+
+{% endblock %}
